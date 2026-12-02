@@ -1,0 +1,12 @@
+---
+// Logo "R" del Club Aponte Rivera (lámina de marca del cliente).
+// Se pinta con una máscara sobre public/logo-r.png, así toma el color del
+// texto: por defecto el azul corporativo. Para cambiarlo, pasa otra clase
+// de color (p. ej. `text-ink-1`). El alto lo da la clase; el ancho sale solo.
+interface Props {
+  class?: string;
+}
+const { class: className = 'h-9 text-azul-400' } = Astro.props;
+---
+
+<span class:list={['logo-r inline-block shrink-0', className]} aria-hidden="true"></span>

@@ -1,38 +1,45 @@
 @import 'tailwindcss';
 
 /*
-  Tokens de marca del Grupo Aponte Rivera.
-  Dirección visual aprobada por el cliente: azul noche + dorado, tono
-  cinematográfico. OJO: esta es la identidad del GRUPO, distinta del verde
-  del Club Aponte Rivera (ver skill club-ar-ui). Un solo lugar para los
-  colores: cámbialos aquí y el sitio entero responde.
+  Tokens de marca del Club Aponte Rivera, que el sitio del grupo también usa.
+  Salen de la lámina de marca que entregó el cliente (2026-12-01) y son los
+  mismos de la app (fidelizacion-GEAR, resources/css/design/tokens.css):
+  Azul Institucional #0D1B2A, Azul Corporativo #4DA3FF, Gris Perla #E9EEF5,
+  dorado y bronce solo para los niveles, y Montserrat en todo el texto.
+  Un solo lugar para los colores: cámbialos aquí y el sitio entero responde.
 */
 @theme {
-  /* Azul noche */
-  --color-noche-950: #0b1526;
-  --color-noche-900: #101d33;
-  --color-noche-800: #16233a;
-  --color-noche-700: #1e2f4d;
-  --color-noche-600: #294066;
+  /* Azul institucional (fondos). El 800 es el #0D1B2A de la lámina. */
+  --color-noche-950: #060e17;
+  --color-noche-900: #0a1622;
+  --color-noche-800: #0d1b2a;
+  --color-noche-700: #16283f;
+  --color-noche-600: #1f3a5c;
 
-  /* Dorado de marca */
-  --color-oro-300: #e7cf96;
-  --color-oro-400: #d8b46a;
-  --color-oro-500: #c79a45;
+  /* Azul corporativo (acento, botones y enlaces). El 400 es el #4DA3FF. */
+  --color-azul-300: #8cc4ff;
+  --color-azul-400: #4da3ff;
+  --color-azul-500: #1a63bd;
 
-  /* Tinta sobre fondo oscuro */
-  --color-ink-1: #f4f0e6;
-  --color-ink-2: #c3ccdb;
-  --color-ink-3: #8a97ac;
+  /* Tinta sobre fondo oscuro. El 1 es el Gris Perla #E9EEF5 aclarado. */
+  --color-ink-1: #f4f7fb;
+  --color-ink-2: #c5d0de;
+  --color-ink-3: #8fa0b5;
 
-  /* Niveles del Club (solo para la sección landing) */
-  --color-nivel-bronce: #b08d57;
-  --color-nivel-plata: #c7ccd4;
-  --color-nivel-oro: #d8b46a;
-  --color-nivel-diamante: #9d8cff;
+  --font-display: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+}
 
-  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
-  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+/*
+  Niveles del Club, iguales a los de la app. Van en `static` porque las vistas
+  los usan como var(--color-nivel-${slug}): Tailwind no ve ese nombre armado y,
+  sin `static`, no publicaría la variable.
+*/
+@theme static {
+  --color-nivel-bronce: #b87b50;
+  --color-nivel-plata: #c9d1da;
+  --color-nivel-oro: #d4af37;
+  --color-nivel-diamante: #4da3ff;
 }
 
 html {
@@ -48,7 +55,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-oro-400);
+  background: var(--color-azul-400);
   color: var(--color-noche-900);
 }
 
@@ -80,7 +87,15 @@ html.js .reveal.is-visible {
 
 /* Foco visible y accesible en todo el sitio */
 :focus-visible {
-  outline: 2px solid var(--color-oro-400);
+  outline: 2px solid var(--color-azul-400);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* Logo R pintado con máscara: toma el color de `color` (ver Logo.astro). */
+.logo-r {
+  aspect-ratio: 447 / 573;
+  background-color: currentColor;
+  -webkit-mask: url('/logo-r.png') center / contain no-repeat;
+  mask: url('/logo-r.png') center / contain no-repeat;
 }
