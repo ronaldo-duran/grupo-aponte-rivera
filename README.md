@@ -81,7 +81,10 @@ hex sueltos en las vistas.**
 El scaffold usa textos de trabajo y datos de ejemplo marcados con
 `TODO(cliente)` en `src/data/`. Falta confirmar:
 
-- Nombres y sedes reales de los 15 comercios.
+- Los 9 comercios que faltan, y la sede y la foto de todos. Hoy están los 6
+  que el cliente ya confirmó. Se cargan en `comercios` de `src/data/grupo.ts`;
+  cada foto va en `public/comercios/` en 4:3 y se enlaza con `foto`. La
+  tarjeta "+N comercios más" desaparece sola al llegar a los 15.
 - Logo en vector (SVG) o PNG grande con fondo transparente: hoy `logo-r.png`
   sale del archivo de 625 px que envió el cliente.
 - Correo y canales de contacto reales.

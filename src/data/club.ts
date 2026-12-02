@@ -87,7 +87,11 @@ export const formasDeSubir = [
   },
   {
     titulo: 'Por evento',
-    texto: 'Comprar un inmueble con el grupo te otorga Diamante por un año.',
+    // Decisión del cliente (issue #1 de fidelizacion-GEAR, 2026-10-10): colegio
+    // con 1 o 2 hijos matriculados → Oro; 3 o más → Diamante, mientras dure la
+    // matrícula. Inmueble → Diamante por 12 meses.
+    texto:
+      'Comprar un inmueble con el grupo te da Diamante por un año. Y si tus hijos estudian en el colegio del grupo, subes a Oro con 1 o 2 matriculados, o a Diamante con 3 o más, mientras dure la matrícula.',
   },
 ];
 

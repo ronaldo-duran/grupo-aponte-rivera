@@ -2,12 +2,16 @@
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import Logo from '../components/Logo.astro';
-import { categorias, grupo } from '../data/grupo.ts';
+import { comercios, grupo, sectorDe, sectores } from '../data/grupo.ts';
 import { niveles } from '../data/club.ts';
 
 const title = 'Grupo Aponte Rivera — Un grupo, muchas experiencias';
 const description =
-  'Restaurantes, heladerías, cervecerías, educación e inmobiliaria del Grupo Aponte Rivera. Conoce el Club Aponte Rivera y acumula puntos en todos nuestros comercios.';
+  'Restaurantes, heladerías, cervecerías, educación, inmobiliaria, belleza y recreación del Grupo Aponte Rivera. Conoce el Club Aponte Rivera y acumula puntos en todos nuestros comercios.';
+
+// Comercios que faltan por anunciar: se calcula para que la tarjeta final
+// desaparezca sola cuando estén los 15 en src/data/grupo.ts.
+const porAnunciar = Math.max(0, grupo.totalComercios - comercios.length);
 ---
 
 <Base title={title} description={description}>
@@ -34,8 +38,8 @@ const description =
           <span class="text-azul-400">muchas experiencias</span>
         </h1>
         <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-2 sm:text-lg">
-          Restaurantes, heladerías, cervecerías, un colegio y una inmobiliaria. Lugares distintos
-          con la misma forma de atender: cercana, cuidada y hecha para quedarse.
+          Restaurantes, heladerías, cervecerías, un colegio, una inmobiliaria, belleza y recreación.
+          Lugares distintos con la misma forma de atender: cercana, cuidada y hecha para quedarse.
         </p>
         <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
@@ -98,7 +102,7 @@ const description =
             <dd class="mt-1 text-sm text-ink-2">comercios del grupo</dd>
           </div>
           <div class="rounded-2xl border border-white/8 bg-noche-800 p-6">
-            <dt class="font-display text-4xl font-semibold text-azul-400">5</dt>
+            <dt class="font-display text-4xl font-semibold text-azul-400">{sectores.length}</dt>
             <dd class="mt-1 text-sm text-ink-2">sectores distintos</dd>
           </div>
           <div class="rounded-2xl border border-white/8 bg-noche-800 p-6">
@@ -122,22 +126,73 @@ const description =
           Nuestros comercios
         </h2>
         <p class="mt-4 leading-relaxed text-ink-2">
-          Cinco sectores, una sola experiencia de grupo. Elige el plan del día: siempre hay un
-          comercio Aponte Rivera cerca.
+          {sectores.length} sectores, una sola experiencia de grupo. Elige el plan del día: siempre hay
+          un comercio Aponte Rivera cerca.
         </p>
       </div>
 
-      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Sectores -->
+      <ul class="mt-10 flex flex-wrap gap-2 reveal" aria-label="Sectores del grupo">
         {
-          categorias.map((c) => (
-            <article class="group reveal rounded-2xl border border-white/8 bg-noche-900 p-7 transition-colors hover:border-azul-400/40">
-              <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-azul-400/10 text-azul-300">
-                <Icono nombre={c.icono} />
-              </span>
-              <h3 class="mt-5 font-display text-xl font-semibold text-ink-1">{c.nombre}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-ink-2">{c.descripcion}</p>
-            </article>
+          sectores.map((s) => (
+            <li
+              class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-sm text-ink-2"
+              title={s.descripcion}
+            >
+              <Icono nombre={s.icono} class="h-5 w-5 text-azul-300" />
+              {s.nombre}
+            </li>
           ))
+        }
+      </ul>
+
+      <!-- Un comercio por tarjeta -->
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          comercios.map((c) => {
+            const sector = sectorDe(c);
+            return (
+              <article class="reveal overflow-hidden rounded-2xl border border-white/8 bg-noche-900 transition-colors hover:border-azul-400/40">
+                {c.foto ? (
+                  <img
+                    src={c.foto}
+                    alt={`${c.nombre}`}
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-[4/3] w-full object-cover"
+                  />
+                ) : (
+                  <div
+                    class="flex aspect-[4/3] items-center justify-center bg-[radial-gradient(80%_80%_at_30%_20%,var(--color-noche-700)_0%,var(--color-noche-900)_70%)]"
+                    aria-hidden="true"
+                  >
+                    <Icono nombre={sector.icono} class="h-16 w-16 text-azul-400/60" />
+                  </div>
+                )}
+                <div class="p-6">
+                  <p class="text-xs font-semibold uppercase tracking-widest text-azul-300">
+                    {sector.nombre}
+                  </p>
+                  <h3 class="mt-2 font-display text-xl font-semibold text-ink-1">{c.nombre}</h3>
+                  {c.sede && <p class="mt-1 text-sm text-ink-3">{c.sede}</p>}
+                  <p class="mt-3 text-sm leading-relaxed text-ink-2">{sector.descripcion}</p>
+                </div>
+              </article>
+            );
+          })
+        }
+        {
+          porAnunciar > 0 && (
+            <article class="reveal flex flex-col items-center justify-center rounded-2xl border border-dashed border-azul-400/30 bg-noche-900/40 p-8 text-center">
+              <Logo class="h-12 text-azul-400" />
+              <p class="mt-5 font-display text-4xl font-semibold text-ink-1">+{porAnunciar}</p>
+              <p class="mt-2 max-w-56 text-sm leading-relaxed text-ink-2">
+                comercios más del grupo. En todos acumulas puntos con el Club.
+              </p>
+            </article>
+          )
         }
       </div>
     </div>
