@@ -1,0 +1,6 @@
+# LF en todos los sistemas, también en Windows: Prettier exige LF y así el
+# lint da lo mismo en cualquier máquina.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
