@@ -21,9 +21,10 @@
   --color-azul-400: #4da3ff;
   --color-azul-500: #1a63bd;
 
-  /* Tinta sobre fondo oscuro. El 1 es el Gris Perla #E9EEF5 aclarado. */
-  --color-ink-1: #f4f7fb;
-  --color-ink-2: #c5d0de;
+  /* Tinta sobre fondo oscuro: Blanco #FFFFFF y Gris Perla #E9EEF5 de la
+     lámina; el 3 es un gris apagado para notas pequeñas. */
+  --color-ink-1: #ffffff;
+  --color-ink-2: #e9eef5;
   --color-ink-3: #8fa0b5;
 
   --font-display: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
@@ -98,4 +99,24 @@ html.js .reveal.is-visible {
   background-color: currentColor;
   -webkit-mask: url('/logo-r.png') center / contain no-repeat;
   mask: url('/logo-r.png') center / contain no-repeat;
+}
+
+/*
+  Tarjeta de nivel metálica, como en la lámina de marca. Cada tarjeta define
+  --nivel con el color de su nivel: el fondo va de ese color oscurecido a ese
+  color a media luz, y .tinte-nivel es el mismo color aclarado para el nombre,
+  la R y la línea de brillo.
+*/
+.tarjeta-nivel {
+  background:
+    radial-gradient(120% 80% at 100% 100%, rgb(255 255 255 / 0.12), transparent 60%),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--nivel) 30%, black) 0%,
+      color-mix(in srgb, var(--nivel) 62%, black) 100%
+    );
+  border: 1px solid color-mix(in srgb, var(--nivel) 55%, transparent);
+}
+.tinte-nivel {
+  color: color-mix(in srgb, var(--nivel) 70%, white);
 }
