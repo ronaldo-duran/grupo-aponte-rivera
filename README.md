@@ -69,6 +69,10 @@ cliente (diciembre de 2026), la misma que ya usa la app del Club:
 - **Paleta:** Azul Institucional `#0D1B2A` (fondos), Azul Corporativo
   `#4DA3FF` (acento, botones y enlaces) y Gris Perla `#E9EEF5`. Dorado
   `#D4AF37` y bronce `#B87B50` se usan **solo** para los niveles.
+- **Logotipos:** `Marca.astro` dibuja los tres de la lámina: `principal`
+  (hero del Club), `apilada` (footer) y `linea` (header).
+- **Tarjetas de nivel metálicas** (`.tarjeta-nivel` en `global.css`) y la
+  franja de seis íconos del Club, como en la lámina.
 - **Tipografía:** Montserrat en títulos y textos.
 - **Lema del Club:** "Ser parte tiene sus beneficios."
 

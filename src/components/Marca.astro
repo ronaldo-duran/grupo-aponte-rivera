@@ -1,0 +1,92 @@
+---
+// Logotipo completo del Club Aponte Rivera, como en la lámina de marca:
+//  - principal: R | CLUB / APONTE / RIVERA con la curva azul (hero del Club).
+//  - apilada:   R | CLUB / APONTE RIVERA / GRUPO EMPRESARIAL (footer).
+//  - linea:     R | CLUB APONTE RIVERA, curva y GRUPO EMPRESARIAL (header).
+// Es decorativo: quien lo usa pone el texto accesible (aria-label o un h1).
+import Logo from './Logo.astro';
+
+interface Props {
+  variante?: 'principal' | 'apilada' | 'linea';
+  class?: string;
+}
+const { variante = 'apilada', class: className } = Astro.props;
+
+// Cada curva necesita un id de degradado propio dentro de la página.
+const idCurva = `curva-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<span class:list={['inline-flex items-center', className]} aria-hidden="true">
+  {
+    variante === 'principal' && (
+      <>
+        <Logo class="h-24 text-azul-400 sm:h-36" />
+        <span class="ml-4 h-24 w-px bg-white/25 sm:ml-6 sm:h-36" />
+        <span class="ml-4 text-left uppercase leading-[0.95] sm:ml-6">
+          <span class="block text-4xl font-extrabold tracking-wide text-azul-400 sm:text-6xl">
+            Club
+          </span>
+          <span class="block text-4xl font-normal tracking-wide text-ink-1 sm:text-6xl">
+            Aponte
+          </span>
+          <span class="block text-4xl font-extrabold tracking-wide text-ink-1 sm:text-6xl">
+            Rivera
+          </span>
+          <svg class="mt-2 h-3 w-full sm:h-4" viewBox="0 0 400 24" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id={idCurva}>
+                <stop offset="0" stop-color="var(--color-azul-400)" stop-opacity="0" />
+                <stop offset="0.5" stop-color="var(--color-azul-400)" />
+                <stop offset="1" stop-color="var(--color-azul-400)" stop-opacity="0.2" />
+              </linearGradient>
+            </defs>
+            <path d="M0 22 Q200 -6 400 18 Q200 6 0 22Z" fill={`url(#${idCurva})`} />
+          </svg>
+        </span>
+      </>
+    )
+  }
+  {
+    variante === 'apilada' && (
+      <>
+        <Logo class="h-12 text-azul-400" />
+        <span class="ml-3 h-12 w-px bg-white/20" />
+        <span class="ml-3 uppercase leading-none">
+          <span class="block text-lg font-extrabold tracking-wide text-azul-400">Club</span>
+          <span class="mt-0.5 block text-lg tracking-wide text-ink-1">
+            Aponte <span class="font-extrabold">Rivera</span>
+          </span>
+          <span class="mt-1 block text-[0.625rem] font-semibold tracking-[0.3em] text-azul-400">
+            Grupo empresarial
+          </span>
+        </span>
+      </>
+    )
+  }
+  {
+    variante === 'linea' && (
+      <>
+        <Logo class="h-10 text-azul-400" />
+        <span class="ml-3 uppercase leading-none">
+          <span class="block whitespace-nowrap text-base tracking-wide text-ink-1">
+            <span class="font-extrabold text-azul-400">Club</span> Aponte{' '}
+            <span class="font-extrabold">Rivera</span>
+          </span>
+          <svg class="mt-0.5 block h-1.5 w-full" viewBox="0 0 400 24" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id={idCurva}>
+                <stop offset="0" stop-color="var(--color-azul-400)" stop-opacity="0" />
+                <stop offset="0.5" stop-color="var(--color-azul-400)" />
+                <stop offset="1" stop-color="var(--color-azul-400)" stop-opacity="0.2" />
+              </linearGradient>
+            </defs>
+            <path d="M0 22 Q200 -6 400 18 Q200 6 0 22Z" fill={`url(#${idCurva})`} />
+          </svg>
+          <span class="mt-0.5 block text-center text-[0.5625rem] font-semibold tracking-[0.3em] text-ink-2">
+            Grupo empresarial
+          </span>
+        </span>
+      </>
+    )
+  }
+</span>

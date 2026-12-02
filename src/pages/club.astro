@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
+import Marca from '../components/Marca.astro';
 import Check from '../components/Check.astro';
+import Icono, { type IconoClub } from '../components/Icono.astro';
 import { grupo } from '../data/grupo.ts';
 import {
   niveles,
@@ -10,6 +11,16 @@ import {
   membresia,
   vigenciaPuntosTexto,
 } from '../data/club.ts';
+
+// Franja de íconos de la lámina de marca: qué trae el Club, en seis toques.
+const franja: { icono: IconoClub; texto: string; href: string }[] = [
+  { icono: 'estrella', texto: 'Acumula puntos', href: '#como-funciona' },
+  { icono: 'regalo', texto: 'Disfruta beneficios', href: '#niveles' },
+  { icono: 'etiqueta', texto: 'Promociones exclusivas', href: grupo.urlClubApp },
+  { icono: 'tienda', texto: 'En todos nuestros negocios', href: '/#comercios' },
+  { icono: 'diamante', texto: 'Membresía Diamante', href: '#membresia' },
+  { icono: 'usuario', texto: 'Mi cuenta', href: grupo.urlClubApp },
+];
 
 const title = 'Club Aponte Rivera — Gratis, acumulas puntos y subes de nivel';
 const description =
@@ -30,21 +41,21 @@ const description =
     </div>
     <div class="relative mx-auto max-w-5xl px-4 pb-20 pt-20 text-center sm:px-6 sm:pt-28">
       <div class="reveal">
-        <div class="mx-auto flex w-fit items-center gap-3">
-          <Logo class="h-16 text-azul-400 sm:h-20" />
-        </div>
         <span
-          class="mt-6 inline-flex items-center gap-2 rounded-full border border-azul-400/30 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-azul-300"
+          class="inline-flex items-center gap-2 rounded-full border border-azul-400/30 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-azul-300"
         >
           Gratis para siempre
         </span>
-        <h1 class="mt-5 font-display text-4xl leading-none uppercase text-ink-1 sm:text-6xl">
-          <span class="block font-extrabold text-azul-400">Club</span>
-          <span class="mt-2 block font-medium"
-            >Aponte <span class="font-extrabold">Rivera</span></span
-          >
+        <h1 class="mt-8 flex justify-center">
+          <span class="sr-only">Club Aponte Rivera</span>
+          <Marca variante="principal" />
         </h1>
-        <p class="mt-5 text-lg italic text-ink-1 sm:text-xl">
+        <p
+          class="mt-6 text-xs font-medium uppercase tracking-[0.4em] text-ink-1 sm:text-base sm:tracking-[0.5em]"
+        >
+          Programa de fidelización
+        </p>
+        <p class="mt-4 text-lg italic text-ink-1 sm:text-2xl">
           Ser parte tiene sus <strong class="font-bold text-azul-400">beneficios</strong>.
         </p>
         <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ink-2 sm:text-lg">
@@ -69,6 +80,32 @@ const description =
       </div>
     </div>
   </section>
+
+  <!-- FRANJA DE ÍCONOS (lámina de marca) -->
+  <nav aria-label="Lo que trae el Club" class="border-b border-white/5 bg-noche-950">
+    <ul class="mx-auto grid max-w-6xl grid-cols-3 px-2 py-4 sm:px-6 lg:grid-cols-6 lg:py-6">
+      {
+        franja.map((f, i) => (
+          <li
+            class:list={[
+              'flex',
+              i % 3 !== 0 && 'border-l border-white/10',
+              i % 6 !== 0 && 'lg:border-l lg:border-white/10',
+              i % 6 === 3 && 'lg:border-l',
+            ]}
+          >
+            <a
+              href={f.href}
+              class="flex min-h-24 w-full flex-col items-center justify-center gap-2 rounded-lg px-2 py-3 text-center text-sm leading-tight text-ink-1 transition-colors hover:bg-white/5 sm:text-base"
+            >
+              <Icono nombre={f.icono} class="h-9 w-9 text-azul-400 sm:h-10 sm:w-10" />
+              {f.texto}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 
   <!-- QUÉ ES / PARA QUÉ SIRVE -->
   <section class="border-b border-white/5 bg-noche-900">
@@ -122,7 +159,7 @@ const description =
   </section>
 
   <!-- CÓMO FUNCIONA -->
-  <section class="border-b border-white/5">
+  <section id="como-funciona" class="scroll-mt-24 border-b border-white/5">
     <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
       <div class="max-w-2xl reveal">
         <h2 class="font-display text-3xl font-semibold text-ink-1 sm:text-4xl">Cómo funciona</h2>
@@ -158,32 +195,45 @@ const description =
         {
           niveles.map((n) => (
             <article
-              class="reveal flex flex-col rounded-2xl border p-7"
-              style={`--nivel: var(--color-nivel-${n.slug}); background: linear-gradient(155deg, color-mix(in srgb, var(--nivel) 24%, var(--color-noche-800)) 0%, var(--color-noche-800) 65%); border-color: color-mix(in srgb, var(--nivel) 45%, transparent)`}
+              class="tarjeta-nivel reveal relative flex flex-col overflow-hidden rounded-2xl p-6 pb-14 shadow-xl shadow-black/30"
+              style={`--nivel: var(--color-nivel-${n.slug})`}
             >
-              <div class="flex items-center justify-between">
-                <span class="flex gap-1" aria-label={`${n.rombos} rombos`}>
-                  {Array.from({ length: 4 }).map((_, idx) => (
-                    <span
-                      class="inline-block h-3 w-3 rotate-45 rounded-[2px]"
-                      style={
-                        idx < n.rombos
-                          ? `background: var(--color-nivel-${n.slug})`
-                          : 'background: rgba(255,255,255,0.08)'
-                      }
-                    />
-                  ))}
+              <div class="relative flex items-center gap-4">
+                <span class="tinte-nivel flex shrink-0 flex-col items-start" aria-hidden="true">
+                  <span class="logo-r h-9" />
+                  <span class="mt-1 text-[0.6rem] font-semibold uppercase leading-tight tracking-wide">
+                    Club
+                    <br />
+                    Aponte
+                    <br />
+                    <span class="font-extrabold">Rivera</span>
+                  </span>
                 </span>
-                <span class="logo-r h-7" style="color: var(--nivel)" aria-hidden="true" />
+                <span class="h-16 w-px bg-white/30" aria-hidden="true" />
+                <div>
+                  <h3 class="tinte-nivel text-2xl font-extrabold uppercase tracking-wide lg:text-lg xl:text-2xl">
+                    {n.nombre}
+                  </h3>
+                  <p class="mt-1 text-sm font-medium text-ink-1">{n.desde}</p>
+                </div>
               </div>
-              <h3
-                class="mt-5 font-display text-2xl font-extrabold uppercase tracking-wide"
-                style="color: var(--nivel)"
+              <p class="relative mt-5 flex-1 text-sm leading-relaxed text-ink-1">{n.gancho}</p>
+              <svg
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-14 w-full"
+                viewBox="0 0 400 60"
+                preserveAspectRatio="none"
+                aria-hidden="true"
               >
-                {n.nombre}
-              </h3>
-              <p class="mt-1 text-sm font-medium text-azul-300">{n.desde}</p>
-              <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-2">{n.gancho}</p>
+                <path d="M0 60V42Q130 8 240 34T400 18V60Z" fill="white" fill-opacity="0.07" />
+                <path
+                  class="tinte-nivel"
+                  d="M0 48Q130 14 240 40T400 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-opacity="0.8"
+                  stroke-width="2.5"
+                />
+              </svg>
             </article>
           ))
         }
