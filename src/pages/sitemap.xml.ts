@@ -1,13 +1,13 @@
-import type { APIRoute } from "astro";
+import type { APIRoute } from 'astro';
 
 // Sitemap escrito a mano: son pocas páginas y así no sumamos una dependencia.
 // Al crear una página nueva, agrégala aquí.
-const rutas = ["/", "/club/"];
+const rutas = ['/', '/club/'];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = rutas
     .map((ruta) => `  <url><loc>${new URL(ruta, site).href}</loc></url>`)
-    .join("\n");
+    .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -16,6 +16,6 @@ ${urls}
 `;
 
   return new Response(xml, {
-    headers: { "Content-Type": "application/xml; charset=utf-8" },
+    headers: { 'Content-Type': 'application/xml; charset=utf-8' },
   });
 };
