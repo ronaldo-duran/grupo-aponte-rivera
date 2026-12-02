@@ -1,5 +1,5 @@
 ---
-import Monograma from './Monograma.astro';
+import Logo from './Logo.astro';
 import { grupo } from '../data/grupo.ts';
 
 const links = [
@@ -18,9 +18,14 @@ const links = [
     aria-label="Principal"
   >
     <a href="/" class="flex items-center gap-3" aria-label={`Inicio · ${grupo.nombre}`}>
-      <Monograma class="h-10 w-10 text-lg" />
-      <span class="hidden font-display text-lg font-semibold text-ink-1 sm:block">
-        Grupo Aponte Rivera
+      <Logo class="h-10 text-azul-400" />
+      <span class="hidden border-l border-white/15 pl-3 leading-none sm:block">
+        <span class="block font-display text-base font-extrabold uppercase tracking-wide text-ink-1">
+          Aponte Rivera
+        </span>
+        <span class="mt-1 block text-[0.625rem] font-semibold uppercase tracking-[0.25em] text-azul-400">
+          Grupo empresarial
+        </span>
       </span>
     </a>
 
@@ -29,7 +34,7 @@ const links = [
         links.map((l) => (
           <a
             href={l.href}
-            class="text-sm text-ink-2 transition-colors hover:text-oro-300"
+            class="text-sm text-ink-2 transition-colors hover:text-azul-300"
           >
             {l.label}
           </a>
@@ -37,7 +42,7 @@ const links = [
       }
       <a
         href={grupo.urlClubApp}
-        class="rounded-full bg-oro-400 px-4 py-2 text-sm font-semibold text-noche-900 transition-colors hover:bg-oro-300"
+        class="rounded-full bg-azul-400 px-4 py-2 text-sm font-semibold text-noche-900 transition-colors hover:bg-azul-300"
       >
         Ingresar al Club
       </a>
@@ -67,7 +72,7 @@ const links = [
         }
         <a
           href={grupo.urlClubApp}
-          class="mt-1 block rounded-lg bg-oro-400 px-3 py-3 text-center text-sm font-semibold text-noche-900"
+          class="mt-1 block rounded-lg bg-azul-400 px-3 py-3 text-center text-sm font-semibold text-noche-900"
         >
           Ingresar al Club
         </a>

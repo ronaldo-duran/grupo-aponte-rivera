@@ -1,6 +1,5 @@
 ---
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/figtree';
+import '@fontsource-variable/montserrat';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -8,10 +7,20 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description: string;
+  /** Imagen para compartir en redes (1200×630, en public/). */
+  imagen?: string;
+  /** Texto alternativo de la imagen para compartir. */
+  imagenAlt?: string;
 }
 
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  imagen = '/og-grupo.jpg',
+  imagenAlt = 'Grupo Aponte Rivera: un grupo, muchas experiencias',
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const imagenUrl = new URL(imagen, Astro.site).toString();
 ---
 
 <!doctype html>
@@ -23,18 +32,27 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
       // Marca que hay JS antes de pintar: así .reveal solo se oculta con JS.
       document.documentElement.classList.add('js');
     </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#16233a" />
+    <meta name="theme-color" content="#0d1b2a" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Grupo Aponte Rivera" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:image" content={imagenUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imagenAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={imagenUrl} />
+    <meta name="twitter:image:alt" content={imagenAlt} />
   </head>
   <body class="min-h-screen flex flex-col">
     <Header />

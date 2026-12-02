@@ -12,7 +12,7 @@ publica en `club.grupoaponterivera.com`.
 
 - **[Astro](https://astro.build) 5** — sitio estático, cero JS por defecto.
 - **[Tailwind CSS](https://tailwindcss.com) v4** — vía `@tailwindcss/vite`.
-- **Fontsource** — fuentes auto-alojadas (sin CDN): Fraunces (display) + Figtree (texto).
+- **Fontsource** — fuente auto-alojada (sin CDN): Montserrat, la de la marca.
 - **Node 22** (ver `.nvmrc`).
 
 ## Comandos
@@ -35,19 +35,42 @@ src/
 │   └── club.ts
 ├── layouts/
 │   └── Base.astro   Cabeza, header, footer, SEO, animación al hacer scroll
-├── components/      Header, Footer, Monograma, Icono, Check
+├── components/      Header, Footer, Logo, Icono, Check
 ├── pages/
 │   ├── index.astro  Home del grupo
 │   └── club.astro   Landing del Club Aponte Rivera
 └── styles/
-    └── global.css   Tokens de marca (azul noche + dorado) y utilidades
+    └── global.css   Tokens de marca (azules del Club) y utilidades
 ```
+
+## SEO y compartir
+
+- `src/pages/sitemap.xml.ts` y `src/pages/robots.txt.ts` se generan a partir
+  de `site` en `astro.config.mjs`. **Al crear una página nueva, agrégala a la
+  lista del sitemap.**
+- Imágenes para compartir (1200×630): `public/og-grupo.jpg` por defecto y
+  `public/og-club.jpg` en la landing del Club. Una página usa otra con la
+  prop `imagen` de `Base.astro`.
+- Íconos: `favicon-96.png` y `apple-touch-icon.png`.
+- Las imágenes y los íconos PNG salen de `scripts/imagenes-compartir.js`, que
+  se corre en la consola del navegador con el sitio abierto (instrucciones
+  dentro del archivo). Si cambian los textos, el número de comercios o el
+  logo, se regeneran.
 
 ## Identidad visual
 
-Dirección aprobada por el cliente: **azul noche + dorado**, tono
-cinematográfico, con el monograma **AR**. Es la identidad del **grupo**,
-distinta del verde del Club en la app.
+El sitio usa la **lámina de marca del Club Aponte Rivera** que entregó el
+cliente (diciembre de 2026), la misma que ya usa la app del Club:
+
+- **Logo R** en Azul Corporativo. Vive en `public/logo-r.png` como silueta
+  blanca y el componente `Logo.astro` lo pinta con una máscara, así toma
+  cualquier color de la paleta. Al lado del logo va "Aponte Rivera · Grupo
+  empresarial" (header y footer) o "Club Aponte Rivera" (landing).
+- **Paleta:** Azul Institucional `#0D1B2A` (fondos), Azul Corporativo
+  `#4DA3FF` (acento, botones y enlaces) y Gris Perla `#E9EEF5`. Dorado
+  `#D4AF37` y bronce `#B87B50` se usan **solo** para los niveles.
+- **Tipografía:** Montserrat en títulos y textos.
+- **Lema del Club:** "Ser parte tiene sus beneficios."
 
 Todos los colores, fuentes y tokens están en `src/styles/global.css` (bloque
 `@theme`). Para reteñir el sitio se cambian ahí, en un solo lugar. **No pongas
@@ -59,7 +82,8 @@ El scaffold usa textos de trabajo y datos de ejemplo marcados con
 `TODO(cliente)` en `src/data/`. Falta confirmar:
 
 - Nombres y sedes reales de los 15 comercios.
-- Logo e identidad definitivos del grupo y del Club (hoy: monograma AR y logo provisional).
+- Logo en vector (SVG) o PNG grande con fondo transparente: hoy `logo-r.png`
+  sale del archivo de 625 px que envió el cliente.
 - Correo y canales de contacto reales.
 - Umbrales de puntos definitivos (hoy son supuestos de diseño).
 
