@@ -103,3 +103,31 @@ Vienen del `CLAUDE.md` de `fidelizacion-GEAR`:
 - Membresía confirmada: **solo Diamante**, $49.900/mes o $499.000/año.
 - Los puntos tienen **vigencia de 1 año**.
 - Registro del cliente: **tipo + número de documento y PIN**.
+
+## Despliegue
+
+El sitio es **estático**: `npm run build` genera `dist/` y eso es todo lo que
+se publica. No corre como una app de Node en el servidor, así que **no gasta
+un cupo de Node.js de Hostinger**; Node solo hace falta para compilar, y eso
+pasa en GitHub Actions.
+
+El workflow `.github/workflows/desplegar.yml` se dispara en cada push a `main`
+(o a mano con "Run workflow"): compila el sitio y sube el contenido de `dist/`
+al `public_html` del **dominio principal** por `rsync` sobre SSH. Usa
+`--delete`, así que ese docroot queda igual a `dist/` (no mezcles ahí otros
+archivos).
+
+### Secretos del repositorio (Settings → Secrets and variables → Actions)
+
+| Secreto       | Valor                                                                 |
+| ------------- | --------------------------------------------------------------------- |
+| `SSH_HOST`    | Host SSH de Hostinger                                                  |
+| `SSH_PORT`    | Puerto SSH de Hostinger (suele ser `65002`)                           |
+| `SSH_USER`    | Usuario SSH (p. ej. `u120078462`)                                     |
+| `SSH_KEY`     | Llave **privada** cuya pública está en `~/.ssh/authorized_keys` del servidor |
+| `DEPLOY_PATH` | Ruta del `public_html` del dominio principal (sin barra final)        |
+
+### Paso único en Hostinger
+
+En hPanel, apunta el dominio `grupoaponterivera.com` (y `www`) a ese
+`public_html`. El subdominio del Club (`club.grupoaponterivera.com`) no se toca.
