@@ -1,7 +1,9 @@
 ---
-// Íconos de línea (stroke) para las categorías de comercio. Sin dependencias.
+// Íconos de línea (stroke) para los sectores del grupo. Sin dependencias.
+import type { IconoSector } from '../data/grupo.ts';
+
 interface Props {
-  nombre: 'restaurante' | 'heladeria' | 'cerveceria' | 'colegio' | 'inmobiliaria';
+  nombre: IconoSector;
   class?: string;
 }
 const { nombre, class: className = 'h-7 w-7' } = Astro.props;
@@ -13,6 +15,9 @@ const paths: Record<Props['nombre'], string> = {
     'M6 8h9v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zm9 2h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M9 5V3m3 2V3',
   colegio: 'M3 9l9-5 9 5-9 5zM7 11v5c0 1 2 2 5 2s5-1 5-2v-5',
   inmobiliaria: 'M4 11l8-6 8 6M6 10v9h12v-9M10 19v-5h4v5',
+  peluqueria:
+    'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.1 8.1 20 20M8.1 15.9 20 4',
+  recreacion: 'M2 20h20M3.5 20 12 4l8.5 16M12 4v16M8.5 20 12 14l3.5 6',
 };
 ---
 

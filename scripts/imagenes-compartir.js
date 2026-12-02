@@ -172,11 +172,17 @@
       tamano: 80,
       color: C.azul400,
     });
-    texto(ctx, 'Restaurantes · Heladerías · Cervecerías · Educación · Inmobiliaria', W / 2, 500, {
-      peso: 500,
-      tamano: 24,
-      color: C.ink2,
-    });
+    texto(
+      ctx,
+      'Restaurantes · Heladerías · Cervecerías · Educación · Inmobiliaria · Belleza · Recreación',
+      W / 2,
+      500,
+      {
+        peso: 500,
+        tamano: 22,
+        color: C.ink2,
+      },
+    );
     pie(ctx, W, H);
     await descargar(canvas, 'og-grupo.jpg', 'image/jpeg', 0.9);
   }
