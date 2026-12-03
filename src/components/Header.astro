@@ -1,11 +1,10 @@
 ---
-import Marca from './Marca.astro';
 import { grupo } from '../data/grupo.ts';
 
 const links = [
-  { href: '/#grupo', label: 'El grupo' },
+  { href: '/#nosotros', label: 'Nosotros' },
   { href: '/#comercios', label: 'Comercios' },
-  { href: '/club', label: 'Club Aponte Rivera' },
+  { href: '/club', label: 'Club' },
   { href: '/#contacto', label: 'Contacto' },
 ];
 ---
@@ -15,8 +14,14 @@ const links = [
     class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6"
     aria-label="Principal"
   >
-    <a href="/" class="flex items-center gap-3" aria-label={`Inicio · ${grupo.nombre}`}>
-      <Marca variante="linea" />
+    <a href="/" class="flex items-center" aria-label={`Inicio · ${grupo.nombreLargo}`}>
+      <img
+        src="/logo-grupo.png"
+        alt={grupo.nombreLargo}
+        width="938"
+        height="128"
+        class="h-8 w-auto sm:h-9"
+      />
     </a>
 
     <div class="hidden items-center gap-7 md:flex">
