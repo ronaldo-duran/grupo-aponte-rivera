@@ -16,47 +16,87 @@ const porAnunciar = Math.max(0, grupo.totalComercios - comercios.length);
 
 <Base title={title} description={description}>
   <!-- HERO -->
-  <section class="relative overflow-hidden">
+  <section class="relative flex min-h-[88vh] items-center overflow-hidden border-b border-white/5">
+    <!-- Fondo cinematográfico: degradado profundo + viñeta + resplandor -->
     <div
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_0%,var(--color-noche-700)_0%,var(--color-noche-800)_45%,var(--color-noche-950)_100%)]"
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(95%_75%_at_50%_-10%,var(--color-noche-700)_0%,var(--color-noche-900)_48%,var(--color-noche-950)_100%)]"
     >
     </div>
     <div
-      class="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-azul-400/10 blur-3xl"
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(125%_125%_at_50%_38%,transparent_52%,rgba(0,0,0,0.6)_100%)]"
     >
     </div>
+    <div
+      class="pointer-events-none absolute left-1/2 top-[-12%] h-[40rem] w-[40rem] -translate-x-1/2 rounded-full bg-azul-400/10 blur-[130px]"
+    >
+    </div>
+    <!-- Monograma gigante, apenas visible, recortado al borde -->
+    <Logo
+      class="pointer-events-none absolute -right-16 bottom-[-5rem] h-[34rem] text-azul-400/[0.04] sm:-right-6 sm:h-[44rem]"
+    />
+    <!-- Grano de película -->
+    <svg
+      class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07] mix-blend-overlay"
+      aria-hidden="true"
+    >
+      <filter id="grano-hero">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"
+        ></feTurbulence>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#grano-hero)"></rect>
+    </svg>
 
-    <div class="relative mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pt-28">
-      <div class="mx-auto max-w-3xl text-center reveal">
-        <span
-          class="inline-flex items-center gap-2 rounded-full border border-azul-400/30 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-azul-300"
+    <div class="relative mx-auto w-full max-w-5xl px-4 py-24 text-center sm:px-6">
+      <div class="reveal">
+        <p
+          class="flex items-center justify-center gap-4 text-[0.7rem] font-semibold uppercase tracking-[0.4em] text-azul-300"
         >
-          {grupo.totalComercios} comercios · una sola familia
-        </span>
-        <h1 class="mt-6 font-display text-4xl font-semibold leading-tight text-ink-1 sm:text-6xl">
+          <span class="h-px w-8 bg-azul-400/40"></span>
+          Grupo Empresarial Aponte Rivera
+          <span class="h-px w-8 bg-azul-400/40"></span>
+        </p>
+        <h1
+          class="mt-8 font-display text-5xl font-semibold leading-[1.02] tracking-tight text-ink-1 sm:text-7xl"
+        >
           Un grupo,<br />
           <span class="text-azul-400">muchas experiencias</span>
         </h1>
-        <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-2 sm:text-lg">
-          Restaurantes, heladerías, cervecerías, un colegio, inmobiliaria, belleza, recreación y
-          seguros. Negocios distintos con la misma forma de atender: cercana, cuidada y hecha para
-          quedarse.
+        <p class="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-ink-2 sm:text-lg">
+          Del restaurante a la inmobiliaria, del colegio a los seguros. Negocios distintos bajo un
+          mismo nombre y una misma forma de atender: cercana, cuidada y hecha para quedarse.
         </p>
-        <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
             href="#comercios"
-            class="w-full rounded-full bg-azul-400 px-6 py-3 text-center text-sm font-semibold text-noche-900 transition-colors hover:bg-azul-300 sm:w-auto"
+            class="w-full rounded-full bg-azul-400 px-7 py-3 text-center text-sm font-semibold text-noche-900 transition-colors hover:bg-azul-300 sm:w-auto"
           >
             Conoce nuestras empresas
           </a>
           <a
             href="#nosotros"
-            class="w-full rounded-full border border-white/15 px-6 py-3 text-center text-sm font-semibold text-ink-1 transition-colors hover:border-azul-400/50 sm:w-auto"
+            class="w-full rounded-full border border-white/15 px-7 py-3 text-center text-sm font-semibold text-ink-1 transition-colors hover:border-azul-400/50 sm:w-auto"
           >
             Quiénes somos
           </a>
         </div>
       </div>
+
+      <a
+        href="#nosotros"
+        aria-label="Desplázate para conocer el grupo"
+        class="absolute inset-x-0 bottom-2 mx-auto flex w-10 justify-center text-ink-3 transition-colors hover:text-azul-300"
+      >
+        <svg
+          class="h-6 w-6 animate-bounce"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"></path>
+        </svg>
+      </a>
     </div>
   </section>
 
