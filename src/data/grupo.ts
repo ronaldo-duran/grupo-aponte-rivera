@@ -17,7 +17,8 @@ export type IconoSector =
   | 'colegio'
   | 'inmobiliaria'
   | 'peluqueria'
-  | 'recreacion';
+  | 'recreacion'
+  | 'seguros';
 
 export interface Sector {
   slug: string;
@@ -70,6 +71,12 @@ export const sectores: Sector[] = [
     descripcion: 'Alquileres recreacionales para el descanso y los planes en familia.',
     icono: 'recreacion',
   },
+  {
+    slug: 'seguros',
+    nombre: 'Seguros y fianzas',
+    descripcion: 'Respaldo y tranquilidad para tus proyectos y tu familia.',
+    icono: 'seguros',
+  },
 ];
 
 export interface Comercio {
@@ -84,25 +91,69 @@ export interface Comercio {
    * ícono del sector.
    */
   foto?: string;
+  /** Sitio o página del negocio. Si falta, la tarjeta no enlaza. */
+  url?: string;
 }
 
 export const comercios: Comercio[] = [
   { nombre: 'El Rancho de Javi', sector: 'restaurantes' },
   { nombre: 'Cervecería BBC', sector: 'cervecerias' },
-  { nombre: 'Colegio Semillitas del Futuro', sector: 'educacion' },
-  { nombre: 'Constructora Inmobiliaria Laura Rivera', sector: 'inmobiliaria' },
+  {
+    nombre: 'Colegio Semillitas del Futuro',
+    sector: 'educacion',
+    url: 'https://www.facebook.com/profile.php?id=61554088910864',
+  },
+  {
+    nombre: 'Constructora Inmobiliaria Laura Rivera',
+    sector: 'inmobiliaria',
+    url: 'https://laurarivera.co',
+  },
+  {
+    // TODO(cliente): confirmar que el dominio con ñ sigue activo.
+    nombre: 'Asociación Mi Sueño Mi Hogar',
+    sector: 'inmobiliaria',
+    url: 'https://misueñomihogar.com',
+  },
   { nombre: 'Peluquería Monarca', sector: 'belleza' },
-  { nombre: 'Hubble Alquileres Recreacionales', sector: 'recreacion' },
+  {
+    nombre: 'Hubble Alquileres Recreacionales',
+    sector: 'recreacion',
+    url: 'https://hubble.com.co',
+  },
+  { nombre: 'Fianza Ferrer', sector: 'seguros' },
 ];
 
 export const grupo = {
   nombre: 'Grupo Aponte Rivera',
+  nombreLargo: 'Grupo Empresarial Aponte Rivera',
   lema: 'Un grupo, muchas experiencias',
-  // TODO(cliente): confirmar el número de comercios y el contacto definitivo.
+  // TODO(cliente): confirmar el número de comercios.
   totalComercios: 15,
-  ciudad: 'Colombia',
-  email: 'contacto@grupoaponterivera.com', // TODO(cliente): correo real
+  // Datos confirmados por el cliente (los mismos del sitio anterior).
+  ciudad: 'Villa del Rosario, Norte de Santander',
+  fundado: 2023,
+  telefono: '+57 301 687 0057',
+  whatsapp: '573016870057',
+  email: 'grupoempresarialaponterivera@gmail.com',
   urlClubApp: 'https://club.grupoaponterivera.com',
+  // Foto del grupo para "Nosotros" (del sitio anterior). Sin foto, la sección
+  // muestra un panel decorativo con el logo.
+  fotoNosotros: '/nosotros-grupo.webp' as string | undefined,
+  redes: {
+    facebook: 'https://www.facebook.com/grupoempresarialaponterivera',
+    instagram: 'https://www.instagram.com/grupoempresarialaponterivera/',
+    tiktok: 'https://www.tiktok.com/@grupoaponterivera',
+  },
+  /** Historia del grupo, en párrafos (tomada del sitio anterior). */
+  historia: [
+    'El Grupo Empresarial Aponte Rivera nació en 2023 en Villa del Rosario, de la mano de Gabriel Aponte y Laura Rivera, abogados, esposos y socios de un mismo propósito.',
+    'Todo empezó con la Constructora Inmobiliaria Laura Rivera, referente en la gestión de subsidios de arriendo en el área metropolitana de Cúcuta. Desde ahí el grupo fue creciendo hacia la vivienda, la educación, la gastronomía, la recreación y más, siempre con la misma vocación: generar oportunidades y aportar a la comunidad.',
+  ],
+  // TODO(cliente): ajustar misión y visión si el cliente tiene una versión nueva.
+  mision:
+    'Construir sueños y mejorar la calidad de vida de la comunidad, ofreciendo productos y servicios de alta calidad a precios accesibles.',
+  vision:
+    'Ser un referente empresarial integral donde se encuentran la humanidad y la excelencia, reconocidos por la calidad de nuestros productos y servicios y por nuestro aporte a la comunidad, líderes en oportunidades de vivienda, desarrollo sostenible e inclusión social en Villa del Rosario y la región.',
 };
 
 /** Busca el sector de un comercio. Falla en el build si el slug no existe. */

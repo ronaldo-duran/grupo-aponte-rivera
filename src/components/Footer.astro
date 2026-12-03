@@ -1,21 +1,91 @@
 ---
-import Marca from './Marca.astro';
 import { grupo } from '../data/grupo.ts';
 
 const year = new Date().getFullYear();
+
+const redes: { nombre: string; href: string; path: string }[] = [
+  {
+    nombre: 'Facebook',
+    href: grupo.redes.facebook,
+    path: 'M14 9h3V6h-3a4 4 0 0 0-4 4v2H8v3h2v6h3v-6h2.5l.5-3h-3v-2a1 1 0 0 1 1-1z',
+  },
+  {
+    nombre: 'Instagram',
+    href: grupo.redes.instagram,
+    path: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm4.5-1.5h.01',
+  },
+  {
+    nombre: 'TikTok',
+    href: grupo.redes.tiktok,
+    path: 'M15 3c.3 2.3 1.9 4 4 4.3v3c-1.5 0-2.9-.5-4-1.3V15a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.1a3 3 0 1 0 2 2.8V3z',
+  },
+];
 ---
 
-<footer id="contacto" class="border-t border-white/5 bg-noche-950">
+<footer id="contacto" class="scroll-mt-24 border-t border-white/5 bg-noche-950">
   <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
       <div class="lg:col-span-2">
-        <p role="img" aria-label={`Club Aponte Rivera · ${grupo.nombre}`}>
-          <Marca variante="apilada" />
-        </p>
+        <img
+          src="/logo-grupo-apilado.png"
+          alt={grupo.nombreLargo}
+          width="832"
+          height="348"
+          class="h-20 w-auto"
+        />
         <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink-3">
-          Un grupo de comercios unidos por una misma forma de atender: cercana, cuidada y para
-          quedarse.
+          Un grupo de empresas y comercios unidos por una misma forma de atender: cercana, cuidada y
+          para quedarse.
         </p>
+        <ul class="mt-5 flex gap-3" aria-label="Redes sociales">
+          {
+            redes.map((r) => (
+              <li>
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={r.nombre}
+                  class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-ink-2 transition-colors hover:border-azul-400/50 hover:text-azul-300"
+                >
+                  <svg
+                    class="h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d={r.path} />
+                  </svg>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-azul-300">
+          Contacto
+        </h3>
+        <ul class="mt-4 space-y-2 text-sm text-ink-2">
+          <li>
+            <a
+              class="hover:text-azul-300"
+              href={`https://wa.me/${grupo.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer">WhatsApp {grupo.telefono}</a
+            >
+          </li>
+          <li>
+            <a class="break-all hover:text-azul-300" href={`mailto:${grupo.email}`}>{grupo.email}</a
+            >
+          </li>
+          <li class="text-ink-3">{grupo.ciudad}</li>
+        </ul>
       </div>
 
       <div>
@@ -23,23 +93,10 @@ const year = new Date().getFullYear();
           Navega
         </h3>
         <ul class="mt-4 space-y-2 text-sm text-ink-2">
-          <li><a class="hover:text-azul-300" href="/#grupo">El grupo</a></li>
+          <li><a class="hover:text-azul-300" href="/#nosotros">Nosotros</a></li>
           <li><a class="hover:text-azul-300" href="/#comercios">Comercios</a></li>
           <li><a class="hover:text-azul-300" href="/club">Club Aponte Rivera</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-azul-300">
-          Club
-        </h3>
-        <ul class="mt-4 space-y-2 text-sm text-ink-2">
           <li><a class="hover:text-azul-300" href={grupo.urlClubApp}>Ingresar al Club</a></li>
-          <li><a class="hover:text-azul-300" href="/club#membresia">Membresía Diamante</a></li>
-          <li>
-            <a class="break-all hover:text-azul-300" href={`mailto:${grupo.email}`}>{grupo.email}</a
-            >
-          </li>
         </ul>
       </div>
     </div>
@@ -47,7 +104,7 @@ const year = new Date().getFullYear();
     <div
       class="mt-12 flex flex-col gap-2 border-t border-white/5 pt-6 text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between"
     >
-      <p>© {year} Grupo Aponte Rivera. Todos los derechos reservados.</p>
+      <p>© {year} {grupo.nombreLargo}. Todos los derechos reservados.</p>
       <p>Hecho en Colombia.</p>
     </div>
   </div>

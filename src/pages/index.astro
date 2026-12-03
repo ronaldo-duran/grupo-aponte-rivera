@@ -38,82 +38,104 @@ const porAnunciar = Math.max(0, grupo.totalComercios - comercios.length);
           <span class="text-azul-400">muchas experiencias</span>
         </h1>
         <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-2 sm:text-lg">
-          Restaurantes, heladerías, cervecerías, un colegio, una inmobiliaria, belleza y recreación.
-          Lugares distintos con la misma forma de atender: cercana, cuidada y hecha para quedarse.
+          Restaurantes, heladerías, cervecerías, un colegio, inmobiliaria, belleza, recreación y
+          seguros. Negocios distintos con la misma forma de atender: cercana, cuidada y hecha para
+          quedarse.
         </p>
         <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
-            href="/club"
+            href="#comercios"
             class="w-full rounded-full bg-azul-400 px-6 py-3 text-center text-sm font-semibold text-noche-900 transition-colors hover:bg-azul-300 sm:w-auto"
           >
-            Conoce el Club Aponte Rivera
+            Conoce nuestras empresas
           </a>
           <a
-            href="#comercios"
+            href="#nosotros"
             class="w-full rounded-full border border-white/15 px-6 py-3 text-center text-sm font-semibold text-ink-1 transition-colors hover:border-azul-400/50 sm:w-auto"
           >
-            Ver nuestros comercios
+            Quiénes somos
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- EL GRUPO -->
-  <section id="grupo" class="scroll-mt-24 border-t border-white/5 bg-noche-900">
+  <!-- NOSOTROS / QUIÉNES SOMOS -->
+  <section id="nosotros" class="scroll-mt-24 border-t border-white/5 bg-noche-900">
     <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
       <div class="grid items-center gap-12 lg:grid-cols-2">
         <div class="reveal">
-          <h2 class="font-display text-3xl font-semibold text-ink-1 sm:text-4xl">
-            Una misma forma de atender
+          <span class="text-xs font-medium uppercase tracking-widest text-azul-300">
+            Quiénes somos
+          </span>
+          <h2 class="mt-3 font-display text-3xl font-semibold text-ink-1 sm:text-4xl">
+            Un grupo que nació para generar oportunidades
           </h2>
-          <p class="mt-5 leading-relaxed text-ink-2">
-            El Grupo Aponte Rivera reúne comercios de distintos sectores bajo un mismo propósito:
-            que cada persona que entra se sienta bien recibida y quiera volver. Lo que cambia es el
-            producto; lo que no cambia es el cuidado.
+          {
+            grupo.historia.map((parrafo) => (
+              <p class="mt-5 leading-relaxed text-ink-2">{parrafo}</p>
+            ))
+          }
+          <p class="mt-6 text-sm text-ink-3">
+            {grupo.ciudad} · Desde {grupo.fundado}
           </p>
-          <p class="mt-4 leading-relaxed text-ink-2">
-            Por eso creamos un solo programa de fidelización para todos: compras en cualquiera de
-            nuestros comercios y los beneficios te acompañan en toda la familia.
-          </p>
-          <a
-            href="/club"
-            class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-azul-300 hover:text-azul-400"
-          >
-            Así funciona el Club
-            <svg
-              class="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true"
-              ><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"
-              ></path></svg
-            >
-          </a>
         </div>
 
-        <dl class="grid grid-cols-2 gap-4 reveal">
-          <div class="rounded-2xl border border-white/8 bg-noche-800 p-6">
-            <dt class="font-display text-4xl font-semibold text-azul-400">
-              {grupo.totalComercios}
-            </dt>
-            <dd class="mt-1 text-sm text-ink-2">comercios del grupo</dd>
-          </div>
-          <div class="rounded-2xl border border-white/8 bg-noche-800 p-6">
-            <dt class="font-display text-4xl font-semibold text-azul-400">{sectores.length}</dt>
-            <dd class="mt-1 text-sm text-ink-2">sectores distintos</dd>
-          </div>
-          <div class="rounded-2xl border border-white/8 bg-noche-800 p-6">
-            <dt class="font-display text-4xl font-semibold text-azul-400">4</dt>
-            <dd class="mt-1 text-sm text-ink-2">niveles en el Club</dd>
-          </div>
-          <div class="rounded-2xl border border-white/8 bg-noche-800 p-6">
-            <dt class="font-display text-4xl font-semibold text-azul-400">1</dt>
-            <dd class="mt-1 text-sm text-ink-2">sola credencial</dd>
-          </div>
-        </dl>
+        {
+          grupo.fotoNosotros ? (
+            <img
+              src={grupo.fotoNosotros}
+              alt="El Grupo Aponte Rivera, uniendo empresas y comunidad"
+              width="1100"
+              height="614"
+              loading="lazy"
+              decoding="async"
+              class="reveal aspect-[16/10] w-full rounded-3xl border border-white/8 object-cover"
+            />
+          ) : (
+            <div
+              class="reveal flex aspect-[16/10] items-center justify-center rounded-3xl border border-white/8 bg-[radial-gradient(80%_80%_at_30%_20%,var(--color-noche-700)_0%,var(--color-noche-950)_70%)]"
+              aria-hidden="true"
+            >
+              <Logo class="h-20 text-azul-400/60" />
+            </div>
+          )
+        }
+      </div>
+
+      <dl class="mt-14 grid grid-cols-2 gap-4 reveal lg:grid-cols-4">
+        <div class="rounded-2xl border border-white/8 bg-noche-800 p-6">
+          <dt class="font-display text-4xl font-semibold text-azul-400">{grupo.totalComercios}</dt>
+          <dd class="mt-1 text-sm text-ink-2">comercios del grupo</dd>
+        </div>
+        <div class="rounded-2xl border border-white/8 bg-noche-800 p-6">
+          <dt class="font-display text-4xl font-semibold text-azul-400">{sectores.length}</dt>
+          <dd class="mt-1 text-sm text-ink-2">sectores distintos</dd>
+        </div>
+        <div class="rounded-2xl border border-white/8 bg-noche-800 p-6">
+          <dt class="font-display text-4xl font-semibold text-azul-400">4</dt>
+          <dd class="mt-1 text-sm text-ink-2">niveles en el Club</dd>
+        </div>
+        <div class="rounded-2xl border border-white/8 bg-noche-800 p-6">
+          <dt class="font-display text-4xl font-semibold text-azul-400">1</dt>
+          <dd class="mt-1 text-sm text-ink-2">sola credencial</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- MISIÓN Y VISIÓN -->
+  <section class="border-t border-white/5">
+    <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+      <div class="grid gap-5 lg:grid-cols-2">
+        <article class="reveal rounded-3xl border border-white/8 bg-noche-900 p-8 sm:p-10">
+          <h2 class="font-display text-2xl font-semibold text-azul-300 sm:text-3xl">Misión</h2>
+          <p class="mt-4 leading-relaxed text-ink-2">{grupo.mision}</p>
+        </article>
+        <article class="reveal rounded-3xl border border-white/8 bg-noche-900 p-8 sm:p-10">
+          <h2 class="font-display text-2xl font-semibold text-azul-300 sm:text-3xl">Visión</h2>
+          <p class="mt-4 leading-relaxed text-ink-2">{grupo.vision}</p>
+        </article>
       </div>
     </div>
   </section>
@@ -123,11 +145,11 @@ const porAnunciar = Math.max(0, grupo.totalComercios - comercios.length);
     <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
       <div class="max-w-2xl reveal">
         <h2 class="font-display text-3xl font-semibold text-ink-1 sm:text-4xl">
-          Nuestros comercios
+          Nuestras empresas
         </h2>
         <p class="mt-4 leading-relaxed text-ink-2">
-          {sectores.length} sectores, una sola experiencia de grupo. Elige el plan del día: siempre hay
-          un comercio Aponte Rivera cerca.
+          {sectores.length} sectores, una sola familia empresarial. Del restaurante a la inmobiliaria,
+          siempre hay un negocio Aponte Rivera cerca de ti.
         </p>
       </div>
 
@@ -151,8 +173,15 @@ const porAnunciar = Math.max(0, grupo.totalComercios - comercios.length);
         {
           comercios.map((c) => {
             const sector = sectorDe(c);
+            const Tag = c.url ? 'a' : 'div';
+            const enlaceProps = c.url
+              ? { href: c.url, target: '_blank', rel: 'noopener noreferrer' }
+              : {};
             return (
-              <article class="reveal overflow-hidden rounded-2xl border border-white/8 bg-noche-900 transition-colors hover:border-azul-400/40">
+              <Tag
+                {...enlaceProps}
+                class="reveal group block overflow-hidden rounded-2xl border border-white/8 bg-noche-900 transition-colors hover:border-azul-400/40"
+              >
                 {c.foto ? (
                   <img
                     src={c.foto}
@@ -178,8 +207,27 @@ const porAnunciar = Math.max(0, grupo.totalComercios - comercios.length);
                   <h3 class="mt-2 font-display text-xl font-semibold text-ink-1">{c.nombre}</h3>
                   {c.sede && <p class="mt-1 text-sm text-ink-3">{c.sede}</p>}
                   <p class="mt-3 text-sm leading-relaxed text-ink-2">{sector.descripcion}</p>
+                  {c.url && (
+                    <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-azul-300 transition-colors group-hover:text-azul-400">
+                      Visitar
+                      <svg
+                        class="h-4 w-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M7 17 17 7M9 7h8v8"
+                        />
+                      </svg>
+                    </span>
+                  )}
                 </div>
-              </article>
+              </Tag>
             );
           })
         }
@@ -189,7 +237,7 @@ const porAnunciar = Math.max(0, grupo.totalComercios - comercios.length);
               <Logo class="h-12 text-azul-400" />
               <p class="mt-5 font-display text-4xl font-semibold text-ink-1">+{porAnunciar}</p>
               <p class="mt-2 max-w-56 text-sm leading-relaxed text-ink-2">
-                comercios más del grupo. En todos acumulas puntos con el Club.
+                negocios más del grupo, por anunciar pronto.
               </p>
             </article>
           )
